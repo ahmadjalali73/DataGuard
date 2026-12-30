@@ -20,6 +20,15 @@ Version 0.1. All decisions below are proposed defaults from the conversation, pe
 | 014 | Proposed | Incidents deduplicated by asset/check/version or stable fingerprint | Reduce alert fatigue; define recovery behavior and notification policy in M0/M3. |
 | 015 | Proposed | No mandatory cloud, LLM or outbound telemetry | Portability and confidentiality. Optional external integrations must be explicit. |
 
+## ADR 016 — Local M1 execution and source configuration
+
+- Date: 2026-12-28
+- Status: Accepted for M1
+- Decision: Use Python 3.12 with a committed uv lockfile, PostgreSQL 16 for internal state and the synthetic source, Alembic migrations, and psycopg for source access. Configure the demo source through the process environment and expose the API on loopback in Compose. A manual request executes one bounded check synchronously and saves its result before returning a run ID.
+- Alternatives: A worker and queue, editable connection records, and authenticated administration from the first milestone.
+- Rationale: A single request verifies the connector, evaluator, and persistence path before introducing queue or credential storage behavior.
+- Consequences: The demo API is local. Results contain the evaluated threshold and scope. Credentials are only injected into the process for this fixture. Source management, application authentication, secret storage, and queued execution remain separate milestone work. Internal PostgreSQL remains the source of truth for results.
+
 ## Open decisions
 - License and community/enterprise boundary; working name availability.
 - Auth implementation and identity provider integration (OIDC/LDAP may be later).
